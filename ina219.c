@@ -228,7 +228,7 @@ esp_err_t ina219_calibrate(ina219_t *dev, float r_shunt)
     ina219_gain_t gain;
     CHECK(ina219_get_gain(dev, &gain));
 
-    dev->i_lsb = (uint16_t)(u_shunt_max[gain] / r_shunt / 32767 * 100000000);
+    dev->i_lsb = floor(u_shunt_max[gain] / r_shunt / 32767 * 100000000);
     dev->i_lsb /= 100000000;
     dev->i_lsb /= 0.0001;
     dev->i_lsb = ceil(dev->i_lsb);
